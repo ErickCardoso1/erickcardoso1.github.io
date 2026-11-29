@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Página não encontrada · Erick Cardoso</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#08090c">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Jersey+10&family=Press+Start+2P&display=swap">
+  <style>
+    :root {
+      --bg: #08090c; --surface: #101216; --line: rgba(255,255,255,.1); --text: #f4f3ef; --text-2: #c3c5cd;
+      --muted: #8e929d; --accent: #5e9bff; --accent-ink: #04122b; --ok: #4ade80;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
+      padding: 24px 16px; background: radial-gradient(800px 500px at 50% -10%, rgba(94, 155, 255,.08), transparent 60%), var(--bg);
+      color: var(--text); font-family: "Geist", system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    main { width: min(100%, 560px); text-align: center; }
+    .code { margin: 0; font-family: "Press Start 2P", monospace; font-size: clamp(2.6rem, 12vw, 4.6rem); line-height: 1.1; color: var(--accent); text-shadow: 0 0 40px rgba(94, 155, 255,.25); }
+    h1 { margin: 18px 0 6px; font-family: "Jersey 10", system-ui, sans-serif; font-weight: 400; font-size: clamp(2rem, 7vw, 3rem); line-height: 1; }
+    p { margin: 0; color: var(--text-2); }
+    .game { margin: 28px auto 0; padding: 14px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
+    .hud { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 12px; font-family: "Press Start 2P", monospace; font-size: .6rem; color: var(--muted); text-transform: uppercase; }
+    .hud b { color: var(--accent); font-weight: 400; }
+    canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: 12px; background: #0b0d10; image-rendering: pixelated; touch-action: none; }
+    .help { margin-top: 12px; font-size: .85rem; color: var(--muted); }
+    .pad { display: none; grid-template-columns: repeat(3, 56px); gap: 8px; justify-content: center; margin-top: 14px; }
+    .pad button { width: 56px; height: 56px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.04); color: var(--text); font-size: 1.2rem; cursor: pointer; }
+    .pad button:active { background: rgba(255,255,255,.1); }
+    .pad .u { grid-column: 2; } .pad .l { grid-column: 1; grid-row: 2; } .pad .d { grid-column: 2; grid-row: 2; } .pad .r { grid-column: 3; grid-row: 2; }
+    @media (pointer: coarse) { .pad { display: grid; } }
+    .home {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; margin-top: 28px; padding: 0 22px;
+      border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 10px 30px -12px rgba(94, 155, 255,.75);
+    }
+    .home:hover { background: #8dbbff; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code" aria-hidden="true">404</p>
+    <h1>Essa página saiu do mapa.</h1>
+    <p>O endereço não existe ou mudou. Enquanto isso, que tal uma partida?</p>
+
+    <section class="game" aria-label="Minijogo da cobrinha">
+      <div class="hud"><span>Pontos <b data-score>0</b></span><span>Recorde <b data-best>0</b></span></div>
+      <canvas width="320" height="320" data-board aria-label="Tabuleiro do jogo da cobrinha. Use as setas ou WASD para jogar." role="img"></canvas>
+      <p class="help" data-help>Pressione uma seta (ou WASD) para começar. Espaço pausa.</p>
+      <div class="pad" aria-label="Controles">
+        <button class="u" type="button" data-dir="0,-1" aria-label="Cima">↑</button>
+        <button class="l" type="button" data-dir="-1,0" aria-label="Esquerda">←</button>
+        <button class="d" type="button" data-dir="0,1" aria-label="Baixo">↓</button>
+        <button class="r" type="button" data-dir="1,0" aria-label="Direita">→</button>
+      </div>
+    </section>
+
+    <a class="home" href="/">Voltar ao início</a>
+  </main>
+
+  <script>
+    (function () {
+      var cv = document.querySelector('[data-board]');
+      var ctx = cv.getContext('2d');
+      var N = 16, C = cv.width / N;
+      var scoreEl = document.querySelector('[data-score]');
+      var bestEl = document.querySelector('[data-best]');
+      var help = document.querySelector('[data-help]');
+      var best = 0;
+      try { best = +localStorage.getItem('snake-best') || 0; } catch (e) {}
+      bestEl.textContent = best;
+      var snake, dir, next, food, score, timer, state = 'idle';
+
+      function reset() {
+        snake = [{ x: 7, y: 8 }, { x: 6, y: 8 }, { x: 5, y: 8 }];
+        dir = { x: 1, y: 0 }; next = dir; score = 0; scoreEl.textContent = 0;
+        placeFood(); draw();
+      }
+      function placeFood() {
+        do { food = { x: (Math.random() * N) | 0, y: (Math.random() * N) | 0 }; }
+        while (snake.some(function (s) { return s.x === food.x && s.y === food.y; }));
+      }
+      function cell(x, y, color, inset) {
+        ctx.fillStyle = color;
+        ctx.fillRect(x * C + inset, y * C + inset, C - inset * 2, C - inset * 2);
+      }
+      function draw() {
+        ctx.fillStyle = '#0b0d10'; ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.fillStyle = 'rgba(255,255,255,.035)';
+        for (var i = 0; i < N; i++) for (var j = 0; j < N; j++) if ((i + j) % 2) ctx.fillRect(i * C, j * C, C, C);
+        cell(food.x, food.y, '#e5484d', 3);
+        snake.forEach(function (s, i) { cell(s.x, s.y, i ? '#5e9bff' : '#8dbbff', 1); });
+      }
+      function tick() {
+        dir = next;
+        var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+        if (head.x < 0 || head.y < 0 || head.x >= N || head.y >= N ||
+            snake.some(function (s) { return s.x === head.x && s.y === head.y; })) return over();
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+          score++; scoreEl.textContent = score; placeFood();
+          clearInterval(timer); timer = setInterval(tick, Math.max(70, 140 - score * 4));
+        } else snake.pop();
+        draw();
+      }
+      function over() {
+        clearInterval(timer); state = 'over';
+        if (score > best) { best = score; bestEl.textContent = best; try { localStorage.setItem('snake-best', best); } catch (e) {} }
+        help.textContent = 'Fim de jogo! ' + score + ' ponto' + (score === 1 ? '' : 's') + '. Pressione uma seta para jogar de novo.';
+      }
+      function steer(x, y) {
+        if (state === 'over' || state === 'idle') { reset(); state = 'run'; help.textContent = 'Espaço pausa.'; timer = setInterval(tick, 140); }
+        if (state === 'paused') return;
+        if (x === -dir.x && y === -dir.y) return;
+        next = { x: x, y: y };
+      }
+      var keys = { arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1], arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0] };
+      document.addEventListener('keydown', function (e) {
+        var k = e.key.toLowerCase();
+        if (keys[k]) { e.preventDefault(); steer(keys[k][0], keys[k][1]); }
+        else if (k === ' ' && (state === 'run' || state === 'paused')) {
+          e.preventDefault();
+          if (state === 'run') { clearInterval(timer); state = 'paused'; help.textContent = 'Pausado. Espaço continua.'; }
+          else { state = 'run'; help.textContent = 'Espaço pausa.'; timer = setInterval(tick, Math.max(70, 140 - score * 4)); }
+        }
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-dir]'), function (b) {
+        b.addEventListener('click', function () { var d = b.getAttribute('data-dir').split(','); steer(+d[0], +d[1]); });
+      });
+      var sx, sy;
+      cv.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
+      cv.addEventListener('pointerup', function (e) {
+        var dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+        if (Math.abs(dx) > Math.abs(dy)) steer(dx > 0 ? 1 : -1, 0); else steer(0, dy > 0 ? 1 : -1);
+      });
+      reset();
+    })();
+  </script>
+</body>
+</html>

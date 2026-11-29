@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Erick Cardoso · Engenheiro de Software</title>
+  <meta name="description" content="Portfólio de Erick Cardoso, estudante de Engenharia de Software em Brasília: sistemas web, automações e ferramentas com Python, JavaScript, TypeScript e React.">
+  <meta name="author" content="Erick Cardoso">
+  <meta name="theme-color" content="#08090c">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://erickcardoso1.github.io/">
+
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Erick Cardoso">
+  <meta property="og:title" content="Erick Cardoso · Engenheiro de Software">
+  <meta property="og:description" content="Sistemas web, automações e ferramentas que as pessoas usam todos os dias. Projetos, stack e contato.">
+  <meta property="og:url" content="https://erickcardoso1.github.io/">
+  <meta property="og:image" content="https://erickcardoso1.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Erick Cardoso, Engenheiro de Software, cercado por blocos de tecnologias">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Erick Cardoso · Engenheiro de Software">
+  <meta name="twitter:description" content="Sistemas web, automações e ferramentas que as pessoas usam todos os dias.">
+  <meta name="twitter:image" content="https://erickcardoso1.github.io/assets/img/og.png">
+
+  <link rel="preload" as="image" type="image/webp" href="assets/img/portrait-900.webp"
+        imagesrcset="assets/img/portrait-520.webp 520w, assets/img/portrait-900.webp 900w"
+        imagesizes="(max-width: 860px) 70vw, 42vw" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&family=Jersey+10&family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261130h">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) d.classList.add('motion');
+    })();
+  </script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.min.js"
+    }
+  }
+  </script>
+  <script type="module" src="assets/js/main.js?v=20261130h"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://erickcardoso1.github.io/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Erick Cardoso",
+      "jobTitle": "Engenheiro de Software",
+      "url": "https://erickcardoso1.github.io/",
+      "image": "https://erickcardoso1.github.io/assets/img/portrait-900.webp",
+      "email": "mailto:erickcardoso.dev@gmail.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Brasília", "addressRegion": "DF", "addressCountry": "BR" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universidade Católica de Brasília" },
+      "knowsAbout": ["Python", "JavaScript", "TypeScript", "React", "Next.js", "Node.js", "SQL", "PostgreSQL", "SQLite", "Git", "Claude Code", "Automação"],
+      "sameAs": ["https://github.com/ErickCardoso1", "https://www.linkedin.com/in/erickcardoso1"]
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Ícones (sprite SVG) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8 8-4 4 4 4m8-8 4 4-4 4m-6 3 4-14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 8h16M4 16h16"/></symbol>
+  </svg>
+
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" data-nav>
+    <a class="nav__brand" href="#topo" aria-label="Erick Cardoso, voltar ao início">
+      <span class="nav__mark" aria-hidden="true">ec</span>
+      <span class="nav__name">Erick Cardoso</span>
+    </a>
+    <nav class="nav__menu" aria-label="Seções">
+      <ul class="nav__links">
+        <li><a href="#sobre" data-navlink>Sobre</a></li>
+        <li><a href="#projetos" data-navlink>Projetos</a></li>
+        <li><a href="#links" data-navlink>Links</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--light btn--sm nav__cta" href="#contato" data-navlink>Contato</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+      <svg aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+  </header>
+
+  <div class="sheet" id="menu-mobile" hidden>
+    <nav aria-label="Menu">
+      <ul>
+        <li><a href="#sobre"><span>01</span>Sobre</a></li>
+        <li><a href="#projetos"><span>02</span>Projetos</a></li>
+        <li><a href="#links"><span>03</span>Links</a></li>
+        <li><a href="#contato"><span>04</span>Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="conteudo">
+    <!-- ============ HERO + STACK (cena 3D com física) ============ -->
+    <section class="hero" id="topo" aria-label="Apresentação" data-hero data-phase="intro">
+      <div class="hero__stage" data-stage>
+        <div class="hero__glow" aria-hidden="true"></div>
+
+        <div class="hero__portrait" data-portrait>
+          <!-- Para trocar a foto: substitua os arquivos portrait-*.webp/png mantendo fundo transparente (veja README). -->
+          <picture>
+            <source type="image/webp" srcset="assets/img/portrait-520.webp 520w, assets/img/portrait-900.webp 900w" sizes="(max-width: 860px) 70vw, 42vw">
+            <img src="assets/img/portrait-520.png" width="520" height="722" alt="Erick Cardoso de terno claro, olhando para o lado" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+
+        <canvas class="hero__canvas" data-canvas aria-hidden="true"></canvas>
+
+        <div class="hero__intro container" data-intro>
+          <div class="hero__copy" data-avoid>
+            <h1 class="hero__title">
+              <span class="hero__hello">Olá, eu sou</span>
+              <span class="hero__name"><span class="line"><span>Erick</span></span> <span class="line"><span>Cardoso<i class="caret" aria-hidden="true"></i></span></span></span>
+            </h1>
+            <p class="hero__role">Engenheiro de Software · vencendo desafios, construindo <span class="hl">soluções</span>.</p>
+            <p class="hero__lead">Estudante de Engenharia de Software na UCB. Crio sistemas web, automações e ferramentas que as pessoas usam todos os dias.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#projetos" data-magnetic>Ver projetos <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+              <a class="btn btn--ghost" href="#contato">Fale comigo</a>
+              <a class="btn btn--ghost btn--icon" href="https://github.com/ErickCardoso1" target="_blank" rel="noopener" aria-label="GitHub (abre em nova aba)"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+              <a class="btn btn--ghost btn--icon" href="https://www.linkedin.com/in/erickcardoso1" target="_blank" rel="noopener" aria-label="LinkedIn (abre em nova aba)"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__stack container" data-stackcopy>
+          <div class="hero__stackcopy">
+            <p class="kicker">Stack</p>
+            <h2 class="h2">Tecnologias que eu <span class="hl">domino</span>.</h2>
+            <p class="hero__stacklead">Da automação em Python ao front-end com React. <span class="only-3d">Passe o mouse (ou toque) nos blocos e objetos para descobrir o que cada um é.</span></p>
+            <ul class="chips" aria-label="Tecnologias">
+              <li>JavaScript</li><li>TypeScript</li><li>Python</li><li>React</li><li>Next.js</li><li>Node.js</li><li>HTML</li><li>CSS</li><li>SQL</li><li>Git</li><li>Docker</li><li>Tailwind CSS</li><li>Claude Code</li>
+            </ul>
+            <button class="btn btn--ghost btn--sm hero__back" type="button" data-back><svg aria-hidden="true"><use href="#i-down"/></svg>Voltar ao início</button>
+          </div>
+        </div>
+
+        <div class="hero__hint" aria-hidden="true">
+          <span class="hero__mouse"><span></span></span>
+          <span>Role para ligar a gravidade</span>
+        </div>
+
+        <!-- celular: a tela inicial fica fixa; a seta solta os cubos e libera a rolagem -->
+        <button class="hero__drop" type="button" data-drop aria-label="Ver minhas tecnologias e liberar a rolagem">
+          <span class="hero__drop-label" aria-hidden="true">Stack</span>
+          <span class="hero__drop-btn" aria-hidden="true"><svg><use href="#i-down"/></svg></span>
+        </button>
+
+        <div class="tip" data-tip role="status" aria-live="polite"><strong class="tip__name"></strong><span class="tip__desc"></span></div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Python</span><i></i><span>JavaScript</span><i></i><span>TypeScript</span><i></i><span>React</span><i></i><span>Next.js</span><i></i><span>Node.js</span><i></i><span>SQL</span><i></i><span>Git</span><i></i><span>Docker</span><i></i><span>Claude Code</span><i></i>
+        <span>Python</span><i></i><span>JavaScript</span><i></i><span>TypeScript</span><i></i><span>React</span><i></i><span>Next.js</span><i></i><span>Node.js</span><i></i><span>SQL</span><i></i><span>Git</span><i></i><span>Docker</span><i></i><span>Claude Code</span><i></i>
+      </div>
+    </div>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="section" id="sobre" aria-labelledby="sobre-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="kicker"><span>01</span>Sobre mim</p>
+          <h2 class="h2" id="sobre-title">Software que nasce de <span class="hl">problemas reais</span>.</h2>
+        </header>
+
+        <p class="statement" data-fill>Sou estudante de Engenharia de Software na UCB e Técnico em Informática. Trabalho no Exército Brasileiro com atividades administrativas e de informática, e foi lá que nasceu meu melhor projeto: um painel criado a partir de uma necessidade do dia a dia e usado todos os dias. Gosto de entender o problema, construir algo simples e confiável e entregar de verdade.</p>
+
+        <div class="bento">
+          <article class="card card--code spot" data-reveal>
+            <div class="card__bar" aria-hidden="true"><i></i><i></i><i></i><span>erick.ts</span></div>
+            <pre class="code" aria-label="Perfil em formato de código"><code><span class="t-k">const</span> <span class="t-v">erick</span> = {
+  nome: <span class="t-s">"Erick Cardoso"</span>,
+  cargo: <span class="t-s">"Engenheiro de Software"</span>,
+  local: <span class="t-s">"Brasília, DF"</span>,
+  stack: [<span class="t-s">"Python"</span>, <span class="t-s">"JavaScript"</span>,
+          <span class="t-s">"TypeScript"</span>, <span class="t-s">"React"</span>],
+  lema: <span class="t-s">"Vencendo desafios,
+         construindo soluções"</span>,
+};</code></pre>
+          </article>
+
+          <article class="card stat spot" data-reveal>
+            <p class="stat__label">Experiência</p>
+            <p class="stat__value"><span data-count="2">2</span>+</p>
+            <p class="stat__text">anos em TI e gestão de documentos no Exército Brasileiro.</p>
+          </article>
+          <article class="card stat spot" data-reveal>
+            <p class="stat__label">Reconhecimento</p>
+            <p class="stat__value"><span data-count="1">1</span></p>
+            <p class="stat__text">Referência Elogiosa pelo Painel da Seção.</p>
+          </article>
+          <article class="card stat spot" data-reveal>
+            <p class="stat__label">Formação</p>
+            <p class="stat__value">UCB</p>
+            <p class="stat__text">Engenharia de Software, em andamento.</p>
+          </article>
+        </div>
+
+        <div class="timeline" data-reveal>
+          <h3 class="h3">Trajetória</h3>
+          <ol>
+            <li>
+              <span class="timeline__when">mar. 2024 — hoje</span>
+              <div>
+                <p class="timeline__what">Auxiliar administrativo</p>
+                <p class="timeline__where">Exército Brasileiro · Brasília, DF</p>
+                <p class="timeline__desc">Organização documental, automação de rotinas, gestão eletrônica e suporte técnico. Desenvolvi o Painel da Seção, que substituiu controles manuais por uma tela única.</p>
+              </div>
+            </li>
+            <li>
+              <span class="timeline__when">Cursando</span>
+              <div>
+                <p class="timeline__what">Engenharia de Software</p>
+                <p class="timeline__where">Universidade Católica de Brasília (UCB)</p>
+                <p class="timeline__desc">Desenvolvimento de software, banco de dados (SQL) e metodologias ágeis (Scrum e Kanban).</p>
+              </div>
+            </li>
+            <li>
+              <span class="timeline__when">Formação técnica</span>
+              <div>
+                <p class="timeline__what">Técnico em Informática</p>
+                <p class="timeline__where">Ponto de partida</p>
+                <p class="timeline__desc">A base que me levou ao desenvolvimento de software.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJETOS ============ -->
+    <section class="section" id="projetos" aria-labelledby="projetos-title">
+      <div class="container">
+        <header class="section__head section__head--split" data-reveal>
+          <div>
+            <p class="kicker"><span>02</span>Projetos</p>
+            <h2 class="h2" id="projetos-title">Coisas que construí e que <span class="hl">funcionam</span> de verdade.</h2>
+          </div>
+          <p class="section__lead">Projetos públicos, com demonstração no ar e código aberto para você conferir.</p>
+        </header>
+
+        <article class="project project--featured spot" data-reveal>
+          <div class="project__body">
+            <div class="project__badges">
+              <span class="badge badge--accent">Destaque</span>
+              <span class="badge"><span class="pill__dot" aria-hidden="true"></span>Em uso diário</span>
+            </div>
+            <h3 class="project__title">Painel da Seção</h3>
+            <p class="project__desc">Painel para a TV de uma seção de pessoal. A tela alterna sozinha entre a rotina da chefia, a situação do efetivo e um mural de avisos, e uma área administrativa protegida cuida dos dados. Rendeu uma Referência Elogiosa.</p>
+            <ul class="ticks">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Agenda do dia integrada ao Google Agenda, com selo “Agora”.</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Status da chefia em cores e quadro de férias e afastamentos.</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Importação de planilhas Excel e CSV do sistema de pessoal.</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Funciona mesmo se a internet cair: mostra a última agenda sincronizada.</li>
+            </ul>
+            <ul class="tags" aria-label="Tecnologias usadas">
+              <li>Next.js</li><li>React 19</li><li>TypeScript</li><li>SQLite · Drizzle</li><li>Tailwind CSS 4</li><li>Google Calendar API</li><li>Docker</li>
+            </ul>
+            <div class="project__actions">
+              <a class="btn btn--primary" href="https://section-dashboard-wwuw.onrender.com" target="_blank" rel="noopener">Ver demonstração <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--ghost" href="https://github.com/ErickCardoso1/section-dashboard" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Código</a>
+            </div>
+            <p class="note">Dados da demonstração são fictícios. O servidor gratuito “dorme” sem acesso, então o primeiro carregamento pode levar cerca de um minuto.</p>
+          </div>
+
+          <div class="project__visual" aria-hidden="true">
+            <div class="mock-tv">
+              <div class="mock-tv__screen">
+                <div class="mt-head"><span class="mt-title">Painel da Seção</span><span class="mt-clock">09:41</span></div>
+                <div class="mt-grid">
+                  <div class="mt-card">
+                    <p class="mt-label">Chefia</p>
+                    <p class="mt-row"><i class="ok"></i>Cel Rocha <b>Presente</b></p>
+                    <p class="mt-row"><i class="warn"></i>Maj Souza <b>Reunião</b></p>
+                    <p class="mt-row"><i class="off"></i>Cap Alves <b>Férias</b></p>
+                  </div>
+                  <div class="mt-card">
+                    <p class="mt-label">Agenda de hoje</p>
+                    <p class="mt-ev"><span>08:00</span><span class="mt-ev__t">Formatura</span></p>
+                    <p class="mt-ev is-now"><span>09:30</span><span class="mt-ev__t">Reunião de estado-maior</span><em>Agora</em></p>
+                    <p class="mt-ev"><span>14:00</span><span class="mt-ev__t">Instrução</span></p>
+                  </div>
+                  <div class="mt-card mt-card--wide">
+                    <p class="mt-label">Aniversários</p>
+                    <div class="mt-bdays"><span><b>30</b>Sgt Lima</span><span><b>06</b>Cb Gomes</span><span><b>13</b>Sd Bastos</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="projects__grid">
+          <article class="project spot" data-reveal>
+            <div class="project__visual project__visual--app" aria-hidden="true">
+              <div class="mock-app">
+                <div class="mock-app__bar"><i></i><i></i><i></i><span>cpf-tools.streamlit.app</span></div>
+                <div class="mock-app__tabs"><span class="is-on">Gerar</span><span>Validar</span><span>Como funciona</span></div>
+                <div class="mock-app__cpf">
+                  <p><code>123.456.789-09</code><b>Válido</b></p>
+                  <p><code>987.654.321-00</code><b>Válido</b></p>
+                  <p><code>111.444.777-35</code><b>Válido</b></p>
+                </div>
+              </div>
+            </div>
+            <div class="project__body">
+              <div class="project__badges"><span class="badge">Python · Streamlit</span><span class="badge">MIT</span></div>
+              <h3 class="project__title project__title--sm">Gerador de CPF</h3>
+              <p class="project__desc">Gerador e validador de CPF com o algoritmo oficial de módulo 11: geração em lote de até 100 CPFs, filtro por UF, cópia com um clique e exportação em TXT e CSV.</p>
+              <div class="project__actions">
+                <a class="btn btn--primary btn--sm" href="https://cpf-tools.streamlit.app/" target="_blank" rel="noopener">Abrir app <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="btn btn--ghost btn--sm" href="https://github.com/ErickCardoso1/cpf-tools" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>Código</a>
+              </div>
+              <p class="note">Os CPFs gerados são fictícios e servem apenas para testes de software.</p>
+            </div>
+          </article>
+
+          <a class="project project--more spot" href="https://github.com/ErickCardoso1" target="_blank" rel="noopener" data-reveal>
+            <div class="more__grid" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="project__body">
+              <p class="kicker kicker--plain">GitHub</p>
+              <h3 class="project__title project__title--sm">Mais projetos e experimentos</h3>
+              <p class="project__desc">Repositórios, estudos e tudo o que estou construindo agora.</p>
+              <span class="more__cta">github.com/ErickCardoso1 <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LINKS ============ -->
+    <section class="section" id="links" aria-labelledby="links-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="kicker"><span>03</span>Links</p>
+          <h2 class="h2" id="links-title">Onde me <span class="hl">encontrar</span>.</h2>
+        </header>
+        <ul class="linklist" data-reveal>
+          <li><a class="linkrow" href="https://github.com/ErickCardoso1" target="_blank" rel="noopener">
+            <span class="linkrow__icon"><svg aria-hidden="true"><use href="#i-github"/></svg></span>
+            <span class="linkrow__label">GitHub</span><span class="linkrow__meta">@ErickCardoso1</span>
+            <span class="linkrow__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="linkrow" href="https://www.linkedin.com/in/erickcardoso1" target="_blank" rel="noopener">
+            <span class="linkrow__icon"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></span>
+            <span class="linkrow__label">LinkedIn</span><span class="linkrow__meta">in/erickcardoso1</span>
+            <span class="linkrow__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="linkrow" href="mailto:erickcardoso.dev@gmail.com">
+            <span class="linkrow__icon"><svg aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <span class="linkrow__label">E-mail</span><span class="linkrow__meta">erickcardoso.dev@gmail.com</span>
+            <span class="linkrow__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="linkrow" href="https://section-dashboard-wwuw.onrender.com" target="_blank" rel="noopener">
+            <span class="linkrow__icon"><svg aria-hidden="true"><use href="#i-code"/></svg></span>
+            <span class="linkrow__label">Painel da Seção</span><span class="linkrow__meta">demonstração ao vivo</span>
+            <span class="linkrow__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a class="linkrow" href="https://cpf-tools.streamlit.app/" target="_blank" rel="noopener">
+            <span class="linkrow__icon"><svg aria-hidden="true"><use href="#i-code"/></svg></span>
+            <span class="linkrow__label">Gerador de CPF</span><span class="linkrow__meta">app em Streamlit</span>
+            <span class="linkrow__arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section section--contact" id="contato" aria-labelledby="contato-title">
+      <div class="container">
+        <div class="contact spot" data-reveal>
+          <div class="contact__glow" aria-hidden="true"></div>
+          <p class="kicker"><span>04</span>Contato</p>
+          <h2 class="contact__title" id="contato-title">Vamos construir algo <span class="hl">juntos?</span></h2>
+          <p class="contact__lead">Estou aberto a vagas, projetos e conversas sobre tecnologia. A resposta mais rápida vem por e-mail.</p>
+          <div class="contact__mail">
+            <a class="contact__address" href="mailto:erickcardoso.dev@gmail.com">erickcardoso.dev@gmail.com</a>
+            <button class="btn btn--ghost btn--sm" type="button" data-copy="erickcardoso.dev@gmail.com">
+              <svg aria-hidden="true" data-copy-icon><use href="#i-copy"/></svg><span data-copy-label>Copiar</span>
+            </button>
+          </div>
+          <div class="contact__actions">
+            <a class="btn btn--primary" href="mailto:erickcardoso.dev@gmail.com" data-magnetic><svg aria-hidden="true"><use href="#i-mail"/></svg>Enviar e-mail</a>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/erickcardoso1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+            <a class="btn btn--ghost" href="https://github.com/ErickCardoso1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+          </div>
+          <p class="contact__meta"><svg aria-hidden="true"><use href="#i-pin"/></svg>Brasília, DF · <time data-clock>--:--</time> no meu horário</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span data-year>2026</span> Erick Cardoso</p>
+      <a class="footer__top" href="#topo">Voltar ao topo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </footer>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+</body>
+</html>
