@@ -843,10 +843,23 @@ export async function initScene({ stage, canvas, portrait, avoid, tip, getProgre
     // amostragem do ponto mais distante: espalha por igual, com leve preferência pelo entorno do retrato
     const diag = Math.hypot(sw, sh);
     const chosen = [];
-    if (pts.length) {
+    const pins = new Map();
+    if (sw < 760 && pts.length) {
+      const pyIdx = act.findIndex((it) => it.info.id === 'py');
+      if (pyIdx >= 0) {
+        const tgt = { x: sw - m * 1.15, y: P.y + P.h * 0.3 };
+        let best = pts[0], bd = Infinity;
+        pts.forEach((q) => { const dd = (q.x - tgt.x) ** 2 + (q.y - tgt.y) ** 2; if (dd < bd) { bd = dd; best = q; } });
+        pins.set(pyIdx, best);
+        chosen.push(best);
+      }
+    }
+    if (pts.length && !chosen.length) {
       let first = pts[0], fd = Infinity;
       pts.forEach((q) => { const d = Math.hypot(q.x - (P.x + P.w * 0.2), q.y - (P.y + P.h * 0.2)); if (d < fd) { fd = d; first = q; } });
       chosen.push(first);
+    }
+    if (pts.length) {
       while (chosen.length < n && chosen.length < pts.length) {
         let best = null, bestScore = -Infinity;
         pts.forEach((q) => {
@@ -862,9 +875,11 @@ export async function initScene({ stage, canvas, portrait, avoid, tip, getProgre
       }
     }
     const r = rng(42);
+    const rest = chosen.filter((c) => ![...pins.values()].includes(c));
+    let k = 0;
     act.forEach((item, i) => {
       // pouquíssimo espaço: reaproveita pontos livres (nunca sobre a foto)
-      const q = chosen[i] || chosen[i % Math.max(1, chosen.length)] || { x: m, y: bottom };
+      const q = pins.get(i) || rest[k++] || rest[k % Math.max(1, rest.length)] || chosen[0] || { x: m, y: bottom };
       let x = q.x + (r() - 0.5) * cell * 0.25;
       let y = q.y + (r() - 0.5) * cell * 0.25;
       if (!free(x, y)) { x = q.x; y = q.y; }

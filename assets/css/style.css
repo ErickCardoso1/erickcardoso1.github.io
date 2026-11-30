@@ -770,11 +770,11 @@ svg { width: 1.15em; height: 1.15em; flex: none; }
   /* herói compacto no celular: abre espaço para os objetos 3D ao redor da foto */
   .motion .hero__lead { display: none; }
   .motion .hero__actions .btn--ghost:not(.btn--icon) { display: none; }
-  .motion .hero__portrait { --ph: min(34svh, 74vw); }
+  .motion .hero__portrait { --ph: min(46svh, 86vw); }
 }
 @media (max-width: 860px) and (max-height: 760px) {
   .motion .hero__lead { display: none; }
-  .motion .hero__portrait { --ph: min(32svh, 74vw); }
+  .motion .hero__portrait { --ph: min(43svh, 86vw); }
 }
 
 /* ---------- Celular: tela inicial fixa + seta que solta os cubos ---------- */
@@ -838,6 +838,10 @@ html.locked body {
 }
 
 /* tela inicial: sem cabeçalho (ele aparece depois da seta) */
+@media (max-width: 860px) {
+  /* sem o cabeçalho, o texto sobe e sobra mais espaço para a foto */
+  .motion.at-intro .hero__intro { padding-top: calc(env(safe-area-inset-top) + 32px); }
+}
 .at-intro .nav {
   opacity: 0;
   visibility: hidden;
