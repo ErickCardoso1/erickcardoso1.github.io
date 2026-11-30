@@ -468,7 +468,7 @@ async function loadScene() {
   const stage = $('[data-stage]');
   if (!stage || !supportsWebGL()) return;
   try {
-    const mod = await import('./scene.js?v=20261201a');
+    const mod = await import('./scene.js?v=20261201c');
     const api = await mod.initScene({
       stage,
       canvas: $('[data-canvas]'),

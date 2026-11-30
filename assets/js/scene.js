@@ -876,17 +876,21 @@ export async function initScene({ stage, canvas, portrait, avoid, tip, getProgre
       }
     }
     const r = rng(42);
+    let minD = Infinity;
+    chosen.forEach((a, i) => chosen.forEach((b, j) => { if (j > i) minD = Math.min(minD, Math.hypot(a.x - b.x, a.y - b.y)); }));
     const rest = chosen.filter((c) => ![...pins.values()].includes(c));
     let k = 0;
     act.forEach((item, i) => {
       // pouquíssimo espaço: reaproveita pontos livres (nunca sobre a foto)
       const q = pins.get(i) || rest[k++] || rest[k % Math.max(1, rest.length)] || chosen[0] || { x: m, y: bottom };
-      let x = q.x + (r() - 0.5) * cell * 0.25;
-      let y = q.y + (r() - 0.5) * cell * 0.25;
+      const jit = sw < 760 ? 0.12 : 0.25;
+      let x = q.x + (r() - 0.5) * cell * jit;
+      let y = q.y + (r() - 0.5) * cell * jit;
       if (!free(x, y)) { x = q.x; y = q.y; }
       const z = Z_BACK * 0.6 + r() * (Z_FRONT - Z_BACK) * 0.6;
       item.anchor.copy(toWorld(clamp(x, m, sw - m), clamp(y, top, bottom), z));
     });
+    return chosen.length >= n ? minD / sPx : 0;
   }
 
   const activeItems = () => items.filter((i) => i.active);
@@ -906,6 +910,8 @@ export async function initScene({ stage, canvas, portrait, avoid, tip, getProgre
     });
   }
 
+  let fit = 1;
+  let refit = false;
   function layout() {
     sw = stage.clientWidth || 1;
     sh = stage.clientHeight || 1;
@@ -916,7 +922,8 @@ export async function initScene({ stage, canvas, portrait, avoid, tip, getProgre
     camera.updateProjectionMatrix();
 
     const hh0 = halfHAt(0);
-    const newSize = clamp(Math.min(hh0 * 2 * 0.076, hh0 * 2 * aspect * 0.125), 0.66, 1.2);
+    const baseSize = clamp(Math.min(hh0 * 2 * 0.076, hh0 * 2 * aspect * 0.125), 0.66, 1.2);
+    const newSize = baseSize * fit;
     const sizeChanged = Math.abs(newSize - size) / size > 0.08 || !items[0].group.scale.x || items[0].group.scale.x === 1;
     size = newSize;
 
@@ -947,7 +954,17 @@ export async function initScene({ stage, canvas, portrait, avoid, tip, getProgre
         item.radius = size * 0.8;
       }
     });
-    computeAnchors();
+    // espaço entre os objetos: se as âncoras ficarem perto demais, encolhe um pouco e recalcula
+    const spread = computeAnchors();
+    const want = 1.75;
+    if (sw < 760 && spread < want && fit > 0.72 && !refit) {
+      fit = Math.max(0.72, fit * (spread > 0 ? Math.min(0.9, Math.max(0.8, spread / want)) : 0.85));
+      refit = true;
+      layout();
+      refit = false;
+      return;
+    }
+    if (spread > want * 1.35 && fit < 1 && !refit) fit = Math.min(1, fit / 0.9);
     if (reduced) placeStatic();
     else {
       items.forEach((item, i) => {
@@ -995,10 +1012,31 @@ export async function initScene({ stage, canvas, portrait, avoid, tip, getProgre
     return a;
   }
 
+  // só enquanto flutuam: mantém um espaço entre os objetos (na queda eles se empilham à vontade)
+  function separate(act, f) {
+    if (f < 0.5) return;
+    const gap = size * 0.4;
+    for (let i = 0; i < act.length; i++) {
+      const a = act[i].body;
+      for (let j = i + 1; j < act.length; j++) {
+        const b = act[j].body;
+        const dx = b.position.x - a.position.x, dy = b.position.y - a.position.y;
+        const want = (act[i].radius + act[j].radius) * 0.7 + gap;
+        const d = Math.hypot(dx, dy);
+        if (d >= want) continue;
+        const nx = d > 1e-4 ? dx / d : (i % 2 ? 1 : -1), ny = d > 1e-4 ? dy / d : 0;
+        const push = (want - d) * 26 * f;
+        a.force.x -= nx * push * a.mass; a.force.y -= ny * push * a.mass;
+        b.force.x += nx * push * b.mass; b.force.y += ny * push * b.mass;
+      }
+    }
+  }
+
   function applyForces(f) {
     world.gravity.set(0, -GRAVITY * (1 - f) * gravitySign, 0);
     const k = 20 * f;
     const c = 4.9 * f;
+    separate(activeItems(), f);
     activeItems().forEach((item) => {
       const b = item.body;
       // caindo ou no chão, os objetos se endireitam devagar: rótulo sempre legível
