@@ -837,10 +837,14 @@ html.locked body {
   100% { transform: scale(1); }
 }
 
-.hero__back { display: none; }
-.gate .hero__back { display: inline-flex; margin-top: 22px; }
-.hero__back svg { transform: rotate(180deg); }
-.hero__back:hover svg { transform: rotate(180deg) translateY(3px); }
+/* tela inicial: sem cabeçalho (ele aparece depois da seta) */
+.at-intro .nav {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -18px);
+  transition: opacity 0.3s ease, transform 0.4s var(--ease-out), visibility 0s linear 0.4s;
+}
+.nav { transition: opacity 0.45s ease, transform 0.6s var(--ease-out), visibility 0s, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
 
 /* ---------- Marquee ---------- */
 .marquee {

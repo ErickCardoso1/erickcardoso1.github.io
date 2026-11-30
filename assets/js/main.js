@@ -52,6 +52,8 @@ function onFrame() {
     if (hero.dataset.phase !== phase) hero.dataset.phase = phase;
   }
   if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 24);
+  // na tela inicial o cabeçalho fica escondido; aparece depois da seta
+  root.classList.toggle('at-intro', gate && gateP < 0.98);
   updateFill();
 }
 function requestFrame() {
@@ -213,7 +215,7 @@ function riseToIntro() {
 
 if (motion && hero) {
   const syncGate = () => {
-    const want = mqGate.matches;
+    const want = true; // tela inicial travada em todas as larguras (celular e computador)
     if (want && !gate) enterGate();
     else if (!want && gate) leaveGate();
   };
@@ -221,8 +223,6 @@ if (motion && hero) {
   syncGate();
 
   if (dropBtn) dropBtn.addEventListener('click', () => dropToStack(false));
-  const backBtn = $('[data-back]');
-  if (backBtn) backBtn.addEventListener('click', riseToIntro);
   // logo "ec" e "Voltar ao topo" também voltam à primeira tela
   document.addEventListener('click', (e) => {
     if (!gate || gateP < 1) return;
@@ -464,7 +464,7 @@ async function loadScene() {
   const stage = $('[data-stage]');
   if (!stage || !supportsWebGL()) return;
   try {
-    const mod = await import('./scene.js?v=20261130o');
+    const mod = await import('./scene.js?v=20261130p');
     const api = await mod.initScene({
       stage,
       canvas: $('[data-canvas]'),
