@@ -25,7 +25,7 @@ const qTmp = new CANNON.Quaternion();
 const TECHS = [
   // bg: cor da tecla · icon: SVG "plain" oficial (pintado de branco) · text: legenda em texto
   { id: 'js', text: 'JS', label: 'JS', name: 'JavaScript', desc: 'A linguagem da web: interatividade no navegador e no servidor.', bg: '#f2a516' },
-  { id: 'py', icon: 'python-plain', label: 'Py', name: 'Python', desc: 'Automações, scripts e apps com Streamlit.', bg: '#3776ab' },
+  { id: 'py', icon: 'python-plain', label: 'Py', name: 'Python', desc: 'Automações, scripts e APIs com Flask.', bg: '#3776ab' },
   { id: 'ts', text: 'TS', label: 'TS', name: 'TypeScript', desc: 'JavaScript com tipos: meu padrão em projetos web.', bg: '#2f74c0' },
   { id: 'react', icon: 'react', label: 'Re', name: 'React', desc: 'Interfaces componentizadas e reativas.', bg: '#1fb6d6', scale: 0.68 },
   { id: 'next', icon: 'nextjs-plain', label: 'N', name: 'Next.js', desc: 'Apps full-stack, como o Painel da Seção.', bg: '#2b2c31', scale: 0.6 },

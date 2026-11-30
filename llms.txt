@@ -13,12 +13,12 @@ Erick trabalha no Exército Brasileiro com atividades administrativas e de infor
 
 - [Painel da Seção (demonstração)](https://section-dashboard-wwuw.onrender.com): painel para a TV de uma seção de pessoal, com agenda integrada ao Google Agenda, status da chefia, importação de planilhas e funcionamento offline. Next.js, React 19, TypeScript, SQLite/Drizzle, Tailwind CSS 4, Docker.
 - [Painel da Seção (código)](https://github.com/ErickCardoso1/section-dashboard)
-- [Gerador de CPF (app)](https://cpf-tools.streamlit.app/): gerador e validador de CPF (módulo 11), geração em lote, filtro por UF e exportação TXT/CSV. Python e Streamlit.
+- [Gerador de CPF (app)](https://cpf-tools.onrender.com/): gerador e validador de CPF (módulo 11) com API JSON: geração individual ou em lote, filtro por UF, exportação TXT/CSV e validação com dígitos verificadores e região. Python, Flask, Gunicorn, JavaScript, HTML e CSS, hospedado no Render.
 - [Gerador de CPF (código)](https://github.com/ErickCardoso1/cpf-tools)
 
 ## Stack
 
-JavaScript, TypeScript, Python, React, Next.js, Node.js, HTML, CSS, SQL (PostgreSQL e SQLite), Git, Docker, Tailwind CSS e Claude Code.
+JavaScript, TypeScript, Python, Flask, React, Next.js, Node.js, HTML, CSS, SQL (PostgreSQL e SQLite), Git, Docker, Tailwind CSS e Claude Code.
 
 ## Links
 
