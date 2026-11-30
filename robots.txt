@@ -1,4 +1,6 @@
+# Erick Cardoso · https://erickcardoso.dev
 User-agent: *
 Allow: /
+Disallow: /404.html
 
-Sitemap: https://erickcardoso1.github.io/sitemap.xml
+Sitemap: https://erickcardoso.dev/sitemap.xml

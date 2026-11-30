@@ -43,11 +43,15 @@ function updateFill() {
   fillWords.forEach((w, i) => w.classList.toggle('is-lit', i < lit));
 }
 
+let lastP = '';
+const pTargets = hero ? ['.hero__copy', '.hero__stackcopy', '.hero__portrait', '.hero__glow', '.hero__hint', '.hero__drop'].map((sel) => hero.querySelector(sel)).filter(Boolean) : [];
 function onFrame() {
   ticking = false;
   heroP = readHero();
   if (hero) {
-    hero.style.setProperty('--p', heroP.toFixed(4));
+    // aplica o progresso só nos elementos que o usam (evita recalcular o estilo do herói inteiro)
+    const pv = heroP.toFixed(4);
+    if (pv !== lastP) { lastP = pv; pTargets.forEach((el) => el.style.setProperty('--p', pv)); }
     const phase = heroP > 0.3 ? 'stack' : 'intro';
     if (hero.dataset.phase !== phase) hero.dataset.phase = phase;
   }
@@ -464,7 +468,7 @@ async function loadScene() {
   const stage = $('[data-stage]');
   if (!stage || !supportsWebGL()) return;
   try {
-    const mod = await import('./scene.js?v=20261130w');
+    const mod = await import('./scene.js?v=20261130z');
     const api = await mod.initScene({
       stage,
       canvas: $('[data-canvas]'),

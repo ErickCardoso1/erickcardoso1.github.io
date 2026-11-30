@@ -2,7 +2,7 @@
 
 Portfólio pessoal de **Erick Cardoso**, engenheiro de software. Tema escuro, fontes pixel e uma cena 3D com física: cubos de tecnologia e objetos (console retrô, mascote do Claude Code, café, joystick, disquete) flutuam ao redor da foto e caem com gravidade conforme a rolagem.
 
-**No ar:** https://erickcardoso1.github.io/
+**No ar:** https://erickcardoso.dev/
 
 ## Stack
 
@@ -59,6 +59,12 @@ O retrato fica em `assets/img/portrait-640.webp`, `portrait-1100.webp` e `portra
 - A cena 3D é decorativa (`aria-hidden`); a lista de tecnologias existe em texto.
 - O canvas 3D só renderiza quando o herói está visível e quando algo se move.
 - SEO: metatags, Open Graph, JSON-LD (`ProfilePage`/`Person`), `robots.txt` e `sitemap.xml`.
+
+## Analytics e SEO
+
+- **Google Analytics 4 e Microsoft Clarity**: preencha os IDs em `assets/js/analytics.js` (vazio = desligado). Os scripts carregam depois da página e respeitam o "Não rastrear".
+- **Google Search Console**: verificado pela meta `google-site-verification` no `index.html` e pelo arquivo `googlecabe4e12032d9408.html` na raiz (não apague). Envie `https://erickcardoso.dev/sitemap.xml` no painel.
+- **Arquivos**: `sitemap.xml`, `robots.txt` e `llms.txt` (resumo do site para ferramentas de IA) na raiz.
 
 ## Deploy (GitHub Pages)
 

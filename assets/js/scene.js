@@ -616,8 +616,9 @@ export async function initScene({ stage, canvas, portrait, avoid, tip, getProgre
   // celular: resolução um pouco menor e sem sombras (bem mais leve na GPU)
   const coarse = window.matchMedia('(pointer: coarse)').matches;
   const lowPower = small || coarse;
-  let pixelRatio = Math.min(window.devicePixelRatio || 1, lowPower ? 1.35 : 1.75);
-  FACE_TEX = lowPower ? 256 : 512;
+  // até 2× (telas retina ficam nítidas); a qualidade adaptativa reduz só se o aparelho realmente pesar
+  let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  FACE_TEX = lowPower ? 384 : 512;
   renderer.setPixelRatio(pixelRatio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -981,6 +982,7 @@ export async function initScene({ stage, canvas, portrait, avoid, tip, getProgre
     qTmp.setFromAxisAngle(Z_VEC, item.zRest);
     qTmp.mult(item.q0, b.quaternion);
     b.wakeUp();
+    item.snap = true;
   }
   function spawn() {
     activeItems().forEach((item, i) => respawn(item, i));
@@ -1117,37 +1119,41 @@ export async function initScene({ stage, canvas, portrait, avoid, tip, getProgre
   let acc = 0;
   let firstFrame = true;
 
-  // qualidade adaptativa: se o aparelho engasgar, reduz a resolução e desliga as sombras
-  let qFrames = 0;
-  let qStart = 0;
+  // qualidade adaptativa pelo TEMPO DE TRABALHO de cada quadro (física + desenho), não pelo intervalo:
+  // assim o limite de 30 fps do modo economia do iPhone não é confundido com lentidão
+  let qWork = 0;
+  let qCount = 0;
   let qLevel = 0;
-  let qLast = 0;
-  let halfRate = false; // último recurso: desenha a 30 fps em aparelhos muito fracos
+  let halfRate = false;
   let frameNo = 0;
-  function adaptQuality(now) {
+  function adaptQuality(workMs) {
     if (qLevel >= 3) return;
-    if (now - qLast > 80) qFrames = 0; // só conta quadros seguidos (cena parada não é engasgo)
-    qLast = now;
-    if (!qFrames) qStart = now;
-    qFrames++;
-    if (qFrames < 90) return;
-    const avg = (now - qStart) / (qFrames - 1);
-    qFrames = 0;
-    if (avg < (halfRate ? 40 : 24)) return;
+    qWork += workMs;
+    qCount++;
+    if (qCount < 60) return;
+    const avg = qWork / qCount;
+    qWork = 0; qCount = 0;
+    if (avg < 12) return;
     qLevel++;
-    if (qLevel === 3 || pixelRatio <= 1) { halfRate = true; qLevel = 3; return; }
     if (renderer.shadowMap.enabled) {
       renderer.shadowMap.enabled = false;
       key.castShadow = false;
+      return;
     }
-    pixelRatio = Math.max(1, pixelRatio * 0.75);
-    renderer.setPixelRatio(pixelRatio);
-    renderer.setSize(sw, sh, false);
+    if (pixelRatio > 1.25) {
+      pixelRatio = Math.max(1.25, pixelRatio * 0.8);
+      renderer.setPixelRatio(pixelRatio);
+      renderer.setSize(sw, sh, false);
+      return;
+    }
+    if (avg > 20) { halfRate = true; qLevel = 3; }
   }
 
+  const tmpQ = new THREE.Quaternion();
   function frame(now) {
     if (!running) return;
     raf = requestAnimationFrame(frame);
+    const t0 = performance.now();
     const dt = Math.min(0.05, (now - last) / 1000 || STEP);
     last = now;
 
@@ -1168,9 +1174,17 @@ export async function initScene({ stage, canvas, portrait, avoid, tip, getProgre
       }
       currentF = f;
 
+      const act = activeItems();
       acc += dt;
       let steps = 0;
       while (acc >= STEP && steps < 4) {
+        // guarda o estado anterior para interpolar (movimento liso em 60 e 120 Hz)
+        act.forEach((item) => {
+          const b = item.body;
+          if (!item.prevP) { item.prevP = new THREE.Vector3(); item.prevQ = new THREE.Quaternion(); }
+          item.prevP.set(b.position.x, b.position.y, b.position.z);
+          item.prevQ.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w);
+        });
         applyForces(f);
         world.step(STEP);
         simTime += STEP;
@@ -1178,13 +1192,21 @@ export async function initScene({ stage, canvas, portrait, avoid, tip, getProgre
         steps++;
       }
       if (steps === 4) acc = 0;
+      const alpha = Math.min(1, acc / STEP);
 
       let awake = false;
-      activeItems().forEach((item) => {
+      act.forEach((item) => {
         const b = item.body;
         if (b.sleepState !== CANNON.Body.SLEEPING) awake = true;
-        item.group.position.set(b.position.x, b.position.y, b.position.z);
-        item.group.quaternion.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w);
+        if (item.prevP && !item.snap) {
+          item.group.position.set(b.position.x, b.position.y, b.position.z).sub(item.prevP).multiplyScalar(alpha).add(item.prevP);
+          tmpQ.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w);
+          item.group.quaternion.slerpQuaternions(item.prevQ, tmpQ, alpha);
+        } else {
+          item.snap = false;
+          item.group.position.set(b.position.x, b.position.y, b.position.z);
+          item.group.quaternion.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w);
+        }
       });
       if (awake) needsRender = true;
     }
@@ -1212,7 +1234,7 @@ export async function initScene({ stage, canvas, portrait, avoid, tip, getProgre
       renderer.render(scene, camera);
       needsRender = false;
       if (firstFrame) { firstFrame = false; canvas.classList.add('is-ready'); }
-      adaptQuality(now);
+      adaptQuality(performance.now() - t0);
     }
   }
 

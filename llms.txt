@@ -1,0 +1,26 @@
+# Erick Cardoso
+
+> Portfólio de Erick Cardoso, estudante de Engenharia de Software na Universidade Católica de Brasília (UCB) e Técnico em Informática, em Brasília (DF), Brasil. Cria sistemas web, automações e ferramentas com Python, JavaScript, TypeScript, React e Next.js.
+
+Erick trabalha no Exército Brasileiro com atividades administrativas e de informática (organização documental, automação de rotinas e suporte técnico). Ali desenvolveu o Painel da Seção, usado diariamente, que rendeu uma Referência Elogiosa. Está aberto a conversas sobre vagas, projetos e tecnologia.
+
+## Páginas
+
+- [Início](https://erickcardoso.dev/): apresentação, stack, sobre, projetos, links e contato.
+- [Contato](https://erickcardoso.dev/#contato): e-mail e redes sociais.
+
+## Projetos
+
+- [Painel da Seção (demonstração)](https://section-dashboard-wwuw.onrender.com): painel para a TV de uma seção de pessoal, com agenda integrada ao Google Agenda, status da chefia, importação de planilhas e funcionamento offline. Next.js, React 19, TypeScript, SQLite/Drizzle, Tailwind CSS 4, Docker.
+- [Painel da Seção (código)](https://github.com/ErickCardoso1/section-dashboard)
+- [Gerador de CPF (app)](https://cpf-tools.streamlit.app/): gerador e validador de CPF (módulo 11), geração em lote, filtro por UF e exportação TXT/CSV. Python e Streamlit.
+- [Gerador de CPF (código)](https://github.com/ErickCardoso1/cpf-tools)
+
+## Stack
+
+JavaScript, TypeScript, Python, React, Next.js, Node.js, HTML, CSS, SQL (PostgreSQL e SQLite), Git, Docker, Tailwind CSS e Claude Code.
+
+## Links
+
+- [GitHub](https://github.com/ErickCardoso1)
+- [LinkedIn](https://www.linkedin.com/in/erickcardoso1)
