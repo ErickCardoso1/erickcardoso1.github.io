@@ -530,7 +530,8 @@ svg { width: 1.15em; height: 1.15em; flex: none; }
   overflow: hidden;
   padding-bottom: 0.06em;
 }
-.hero__name .line > span { display: inline-block; }
+.hero__name .line { width: max-content; } /* o cursor nunca desce sozinho para outra linha */
+.hero__name .line > span { display: inline-block; white-space: nowrap; }
 .caret {
   display: inline-block;
   width: 0.5em;
