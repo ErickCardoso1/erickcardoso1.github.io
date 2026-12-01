@@ -462,12 +462,12 @@ svg { width: 1.15em; height: 1.15em; flex: none; }
   position: absolute;
   z-index: 2; /* a foto fica na frente dos objetos 3D */
   bottom: 0;
-  /* foto horizontal (notebook à esquerda): o limite é a largura livre ao lado do texto */
-  --pr: 1.2297;
-  right: max(var(--gutter), calc((100vw - var(--maxw)) / 2 - 160px));
-  height: min(84vh, 42vw, 720px);
-  height: min(84svh, 42vw, 720px);
-  aspect-ratio: 878 / 714;
+  /* foto vertical: o limite é a altura da tela */
+  --pr: 0.6734;
+  right: max(var(--gutter), calc((100vw - var(--maxw)) / 2 - 20px));
+  height: min(90vh, 980px, 78vw);
+  height: min(90svh, 980px, 78vw);
+  aspect-ratio: 973 / 1445;
   pointer-events: none;
   transform-origin: 50% 100%;
 }
@@ -756,7 +756,7 @@ svg { width: 1.15em; height: 1.15em; flex: none; }
   .motion .hero__intro { align-items: flex-start; padding-top: calc(14px + var(--nav-h) + 24px); }
   .motion .hero__portrait {
     position: absolute;
-    --ph: min(38svh, 78vw);
+    --ph: min(46svh, 110vw);
     left: calc(50% - var(--ph) * var(--pr) / 2); /* centrada mesmo quando passa um pouco da largura */
     right: auto;
     margin: 0;
@@ -770,11 +770,11 @@ svg { width: 1.15em; height: 1.15em; flex: none; }
   /* herói compacto no celular: abre espaço para os objetos 3D ao redor da foto */
   .motion .hero__lead { display: none; }
   .motion .hero__actions .btn--ghost:not(.btn--icon) { display: none; }
-  .motion .hero__portrait { --ph: min(48svh, calc(110vw / var(--pr))); }
+  .motion .hero__portrait { --ph: min(52svh, 130vw); }
 }
 @media (max-width: 860px) and (max-height: 760px) {
   .motion .hero__lead { display: none; }
-  .motion .hero__portrait { --ph: min(45svh, calc(110vw / var(--pr))); }
+  .motion .hero__portrait { --ph: min(47svh, 130vw); }
 }
 
 /* ---------- Celular: tela inicial fixa + seta que solta os cubos ---------- */

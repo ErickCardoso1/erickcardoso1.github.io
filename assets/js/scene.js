@@ -827,7 +827,14 @@ export async function initScene({ stage, canvas, portrait, avoid, tip, getProgre
     const copy = { x: A.x, y: A.y, w: A.w, h: A.h };
     const inside = (rc, x, y, pad) => x > rc.x - pad && x < rc.x + rc.w + pad && y > rc.y - pad && y < rc.y + rc.h + pad;
     const center = { x: P.x + P.w * 0.5, y: P.y + P.h * 0.35 };
-    const free = (x, y) => !inside(copy, x, y, m * 0.7) && !hitsPortrait(P, x, y, clear);
+    // o botão da seta ("Stack") fica por cima de tudo: nenhum objeto atrás dele
+    const dropEl = document.querySelector('[data-drop]');
+    let drop = null;
+    if (dropEl && dropEl.offsetWidth) {
+      const r0 = stage.getBoundingClientRect(), r1 = dropEl.getBoundingClientRect();
+      drop = { x: r1.left - r0.left, y: r1.top - r0.top, w: r1.width, h: r1.height };
+    }
+    const free = (x, y) => !inside(copy, x, y, m * 0.7) && !hitsPortrait(P, x, y, clear) && !(drop && inside(drop, x, y, m * 0.75));
 
     // pontos candidatos em grade, fora do texto e fora da pessoa da foto
     let pts = [];

@@ -34,11 +34,11 @@ Depois, abra http://localhost:5173.
 
 ## Trocar a foto
 
-O retrato fica em `assets/img/portrait-640.webp`, `portrait-878.webp` e `portrait-1320.webp` (versão ampliada e nitidez reforçada para telas de alta densidade), **com fundo transparente**. A pessoa deve olhar para a esquerda, na direção do nome.
+O retrato fica em `assets/img/portrait-520.webp`, `portrait-760.webp` e `portrait-973.webp`, **com fundo transparente**. A pessoa deve olhar para a esquerda, na direção do nome.
 
 1. Recorte o fundo (por exemplo, com [rembg](https://github.com/danielgatis/rembg)) e espelhe a imagem, se preciso.
-2. Exporte com 640 px e com a largura original (hoje 878 px), atualizando os nomes no index.html se mudar.
-3. Se a proporção mudar (a atual é 878×714, horizontal), atualize `--pr` e `aspect-ratio` em `.hero__portrait` (style.css) e os atributos `width`/`height` da `<img>` no index.html.
+2. Exporte com 520 px, 760 px e com a largura original (hoje 973 px), atualizando os nomes no index.html se mudar.
+3. Se a proporção mudar (a atual é 973×1445, vertical), atualize `--pr` e `aspect-ratio` em `.hero__portrait` (style.css) e os atributos `width`/`height` da `<img>` no index.html.
 4. Os objetos 3D leem a silhueta (transparência) da foto automaticamente e nunca ficam por cima dela; não é preciso ajustar nada no scene.js.
 
 ## Editar tecnologias
